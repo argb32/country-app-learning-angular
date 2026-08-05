@@ -1,9 +1,8 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, inject, resource, signal } from '@angular/core';
 import { SearchInput } from "../../components/search-input/search-input";
-import { CountryList } from "../../components/country-list/country-list";
 import { CountryService } from '../../services/country.service';
-import { RESTCountry, RESTCountryResponse } from '../../interface/rest-countries';
-import { Country } from '../../interface/country.interface';
+import { firstValueFrom } from 'rxjs';
+import { CountryList } from "../../components/country-list/country-list";
 
 @Component({
   selector: 'app-by-capital-page',
@@ -12,28 +11,58 @@ import { Country } from '../../interface/country.interface';
 })
 export class ByCapitalPage {
 
-  countryService = inject(CountryService)
+  countryService = inject(CountryService);
+  query = signal('');
 
-  isLoading = signal(false);
-  isError = signal<string | null>(null);
-  countries = signal<Country[]>([])
+  countryResource = resource({
+    params: () => ({ query: this.query() }),
+    loader: async ({ params }) => {
 
+      if (!this.query) return [];
 
-
-  onSearch(query: string) {
-    if (this.isLoading()) return;
-
-    this.isLoading.set(true);
-    this.isError.set(null);
-
-
-
-    this.countryService.searchByCapital(query)
-      .subscribe(countries => {
-        this.isLoading.set(false);
-        this.countries.set(countries)
+      return await firstValueFrom(
+        this.countryService.searchByCapital(params.query)
+      )
+    }
+  })
 
 
-      })
-  }
+
+  // isLoading = signal(false);
+  // isError = signal<string | null>(null);
+  // countries = signal<Country[]>([])
+
+
+
+  // onSearch(query: string) {
+  //   if (this.isLoading()) return;
+
+  //   this.isLoading.set(true);
+  //   this.isError.set(null);
+
+
+
+  //   this.countryService.searchByCapital(query)
+  //     .subscribe({
+  //       next: (countries) => {
+  //         console.log(countries)
+  //         if (countries.length == 0) {
+  //           this.countries.set([]);
+  //           this.isError.set(`No encontró un país con capital que contiene: ${query}`);
+  //           return;
+  //         }
+
+  //         this.countries.set(countries)
+  //         this.isError.set(null);
+
+
+  //       },
+  //       error: (err) => {
+  //         this.isLoading.set(false);
+  //         this.countries.set([]);
+  //         this.isError.set(`Ha ocurrido un error al consultar la API`)
+  //       },
+
+  //     })
+  // }
 }

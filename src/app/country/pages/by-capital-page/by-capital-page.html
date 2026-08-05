@@ -1,4 +1,12 @@
 <!-- search imput -->
-<capital-search-input placeholder="Buscar por capital" (value)="onSearch($event)" />
+<capital-search-input placeholder="Buscar por capital" (value)="query.set($event)" />
 <!-- country-list -->
-<app-country-list [countries]="countries()" />
+
+@if(countryResource.error()){
+<h3>{{ countryResource.error() }}</h3>
+}@if(countryResource.hasValue()){
+
+<app-country-list [countries]="countryResource.value()!" />
+}@else{
+<h3>{{ countryResource.error() }}</h3>
+}
