@@ -1,4 +1,4 @@
 <!-- search imput -->
-<capital-search-input placeholder="Buscar por capital" />
+<capital-search-input placeholder="Buscar por capital" (value)="onSearch($event)" />
 <!-- country-list -->
-<app-country-list />
+<app-country-list [countries]="countries()" />
