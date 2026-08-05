@@ -12,16 +12,18 @@
       </tr>
     </thead>
     <tbody>
-      @for (country of countries(); track country.codes.ccn3; let index = $index) {
+      @for (country of countries(); track country.cca3; let index = $index) {
       <tr>
         <td>{{ index + 1 }}</td>
-        <td>{{ country.flag.emoji }}</td>
+        <td>{{ country.flag}}</td>
         <td>
-          <img [src]="country.flag.url_svg" [alt]="country.names.common" class="w-10">
+          <img [src]="country.flagSvg" [alt]="country.name" class="w-10">
         </td>
-        <td>{{ country.names.common }}</td>
-        <td>{{ country.capitals[0].name }}</td>
-        <td>{{ country.population }}</td>
+        <td>{{ country.name }}</td>
+        <td>{{ country.capital }}</td>
+        <td>
+          <span class="badge badge-secondary">{{ country.population | number }}</span>
+        </td>
         <td>
           <a class="link-primary cursor-pointer">Mas información</a>
         </td>

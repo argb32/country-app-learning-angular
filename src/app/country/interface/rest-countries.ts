@@ -3,7 +3,7 @@ export interface RESTCountryResponse {
 }
 
 export interface Data {
-  objects: Country[];
+  objects: RESTCountry[];
   meta: Meta;
 }
 
@@ -17,7 +17,7 @@ export interface Meta {
   duration: number;
 }
 
-export interface Country {
+export interface RESTCountry {
   names: Names;
   codes: Codes;
   capitals: Capital[];

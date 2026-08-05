@@ -2,7 +2,8 @@ import { Component, inject, signal } from '@angular/core';
 import { SearchInput } from "../../components/search-input/search-input";
 import { CountryList } from "../../components/country-list/country-list";
 import { CountryService } from '../../services/country.service';
-import { Country, RESTCountryResponse } from '../../interface/rest-countries';
+import { RESTCountry, RESTCountryResponse } from '../../interface/rest-countries';
+import { Country } from '../../interface/country.interface';
 
 @Component({
   selector: 'app-by-capital-page',
@@ -33,7 +34,6 @@ export class ByCapitalPage {
         this.countries.set(countries)
 
 
-        console.log(countries)
       })
   }
 }
