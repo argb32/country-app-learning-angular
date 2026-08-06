@@ -1,9 +1,17 @@
 <capital-search-input placeholder="Buscar por país" (value)="query.set($event)" />
-@if(countryResource.error()){
+<app-country-list [countries]="countryResource.hasValue() ? countryResource.value() : []"
+  [isLoading]="countryResource.isLoading()" [errorMessage]="countryResource.error()"
+  [isEmpty]="countryResource.hasValue() && countryResource.value().length === 0" />
+
+
+
+
+
+<!-- @if(countryResource.error()){
 <h3>{{ countryResource.error() }}</h3>
 }@if(countryResource.hasValue()){
 
 <app-country-list [countries]="countryResource.value()" />
 }@else{
 <h3>{{ countryResource.error() }}</h3>
-}
+} -->

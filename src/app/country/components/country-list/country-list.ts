@@ -10,6 +10,10 @@ import { RouterLink } from "@angular/router";
 })
 export class CountryList {
 
-  countries = input.required<Country[]>()
+  countries = input.required<Country[]>();
+
+  errorMessage = input<string | unknown | null>();
+  isLoading = input<boolean>(false);
+  isEmpty = input<boolean>(false);
 
 }

@@ -4,7 +4,7 @@ import { RESTCountry } from './../interface/rest-countries';
 
 export const mapRestCountryToCountry = (restCountry: RESTCountry): Country => {
   return {
-    cca3: restCountry.codes.ccn3,
+    cca3: restCountry.codes.alpha_3,
     flag: restCountry.flag.emoji,
     flagSvg: restCountry.flag.url_svg,
     name: restCountry.names.translations['spa'].common ?? 'No Spanish name',

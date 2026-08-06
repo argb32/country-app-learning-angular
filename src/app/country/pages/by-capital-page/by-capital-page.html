@@ -2,11 +2,6 @@
 <capital-search-input placeholder="Buscar por capital" (value)="query.set($event)" />
 <!-- country-list -->
 
-@if(countryResource.error()){
-<h3>{{ countryResource.error() }}</h3>
-}@if(countryResource.hasValue()){
-
-<app-country-list [countries]="countryResource.value()" />
-}@else{
-<h3>{{ countryResource.error() }}</h3>
-}
+<app-country-list [countries]="countryResource.hasValue() ? countryResource.value() : []"
+  [isLoading]="countryResource.isLoading()" [errorMessage]="countryResource.error()"
+  [isEmpty]="countryResource.hasValue() && countryResource.value().length === 0" />

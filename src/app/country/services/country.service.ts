@@ -1,7 +1,7 @@
 import { HttpClient } from '@angular/common/http';
 import { inject, Service } from '@angular/core';
 import { RESTCountryResponse } from '../interface/rest-countries';
-import { catchError, map, Observable, throwError } from 'rxjs';
+import { catchError, delay, map, Observable, throwError } from 'rxjs';
 import { mapRestCountryToCountryArray } from '../mappers/country.mapper';
 import { Country } from '../interface/country.interface';
 
@@ -27,6 +27,7 @@ export class CountryService {
         })
       .pipe(
         map(response => mapRestCountryToCountryArray(response.data.objects)),
+        delay(2000),
         catchError(error => {
           console.log('Error fetching', error);
           return throwError(() => new Error('No se pudo obtener paises'))
