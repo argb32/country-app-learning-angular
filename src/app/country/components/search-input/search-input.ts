@@ -1,4 +1,4 @@
-import { Component, effect, input, output, signal } from '@angular/core';
+import { Component, effect, input, linkedSignal, output, signal } from '@angular/core';
 
 @Component({
   selector: 'capital-search-input',
@@ -7,10 +7,12 @@ import { Component, effect, input, output, signal } from '@angular/core';
 })
 export class SearchInput {
   placeholder = input('Buscar')
+  debounceTime = input<number>(200);
+  initialValue = input<string>();
+
   value = output<string>();
 
-  inputValue = signal<string>('');
-  debounceTime = input<number>(500);
+  inputValue = linkedSignal<string>(() => this.initialValue() ?? '');
 
   debounceEffect = effect((onCleanup) => {
     //con esta linea, cada vez que cambie inputvalue() se lanza el efecto.
