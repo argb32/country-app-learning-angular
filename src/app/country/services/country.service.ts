@@ -14,12 +14,12 @@ export class CountryService {
 
   private http = inject(HttpClient);
 
-  searchByCapital(query: string): Observable<Country[]> {
+  searchBy(searchBy: string, query: string): Observable<Country[]> {
     query = query.toLocaleLowerCase();
-
+    console.log("Buscando: ", query)
     return this
       .http.get<RESTCountryResponse>(
-        `${API_URL}/capitals?q=${query}`,
+        `${API_URL}/${searchBy}?q=${query}`,
         {
           headers: {
             Authorization: `Bearer ${TOKEN}`
@@ -33,5 +33,25 @@ export class CountryService {
         })
       );
   }
+
+  // searchByCountry(query: string): Observable<Country[]> {
+  //   query = query.toLocaleLowerCase();
+
+  //   return this
+  //     .http.get<RESTCountryResponse>(
+  //       `${API_URL}/name?q=${query}`,
+  //       {
+  //         headers: {
+  //           Authorization: `Bearer ${TOKEN}`
+  //         }
+  //       })
+  //     .pipe(
+  //       map(response => mapRestCountryToCountryArray(response.data.objects)),
+  //       catchError(error => {
+  //         console.log('Error fetching', error);
+  //         return throwError(() => new Error('No se pudo obtener paises'))
+  //       })
+  //     );
+  // }
 
 }

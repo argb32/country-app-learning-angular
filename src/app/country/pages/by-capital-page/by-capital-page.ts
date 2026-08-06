@@ -18,11 +18,11 @@ export class ByCapitalPage {
     params: () => ({ query: this.query() }),
     loader: async ({ params }) => {
 
-      if (!this.query) return [];
+      if (!params.query.trim()) return [];
 
       return await firstValueFrom(
-        this.countryService.searchByCapital(params.query)
-      )
+        this.countryService.searchBy('capitals', params.query)
+      );
     }
   })
 

@@ -1,2 +1,9 @@
-<capital-search-input placeholder="Buscar por país" />
-<app-country-list [countries]="[]" />
+<capital-search-input placeholder="Buscar por país" (value)="query.set($event)" />
+@if(countryResource.error()){
+<h3>{{ countryResource.error() }}</h3>
+}@if(countryResource.hasValue()){
+
+<app-country-list [countries]="countryResource.value()" />
+}@else{
+<h3>{{ countryResource.error() }}</h3>
+}
