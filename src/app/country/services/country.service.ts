@@ -1,7 +1,7 @@
 import { HttpClient } from '@angular/common/http';
 import { inject, Service } from '@angular/core';
 import { RESTCountryResponse } from '../interface/rest-countries';
-import { catchError, delay, map, Observable, throwError } from 'rxjs';
+import { catchError, delay, map, Observable, of, throwError } from 'rxjs';
 import { mapRestCountryToCountryArray } from '../mappers/country.mapper';
 import { Country } from '../interface/country.interface';
 
@@ -16,6 +16,8 @@ export class CountryService {
 
   searchBy(searchBy: string, query: string): Observable<Country[]> {
     query = query.toLocaleLowerCase();
+
+
     return this
       .http.get<RESTCountryResponse>(
         `${API_URL}/${searchBy}?q=${query}`,

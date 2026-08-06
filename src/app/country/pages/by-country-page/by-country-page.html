@@ -1,4 +1,4 @@
-<capital-search-input placeholder="Buscar por país" (value)="query.set($event)" />
+<capital-search-input placeholder="Buscar por país" (value)="query.set($event)" [debounceTime]="300" />
 <app-country-list [countries]="countryResource.hasValue() ? countryResource.value() : []"
   [isLoading]="countryResource.isLoading()" [errorMessage]="countryResource.error()"
   [isEmpty]="countryResource.hasValue() && countryResource.value().length === 0" />
