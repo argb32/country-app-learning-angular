@@ -1,1 +1,12 @@
-<app-country-list [countries]="[]" />
+@for (region of regions; track region) {
+
+<button class="btn btn-dash mx-1 mt-1" (click)="selectedRegion.set(region)"
+  [class.btn-primary]="selectedRegion() === region">{{region}}</button>
+}
+
+
+<!-- country-list -->
+
+<app-country-list [countries]="countryResource.hasValue() ? countryResource.value() : []"
+  [isLoading]="countryResource.isLoading()" [errorMessage]="countryResource.error()"
+  [isEmpty]="countryResource.hasValue() && countryResource.value().length === 0" />
