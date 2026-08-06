@@ -9,7 +9,18 @@ import { ActivatedRoute, Router } from '@angular/router';
 
 
 
+function validateQueryParam(queryParam: string): Region {
+  const validRegions: Record<string, Region> = {
+    africa: 'Africa',
+    america: 'Americas',
+    asia: 'Asia',
+    europe: 'Europe',
+    oceania: 'Oceania',
+    antartic: 'Antarctic',
+  }
 
+  return validRegions[queryParam] ?? 'Europe';
+}
 
 
 @Component({
@@ -17,6 +28,7 @@ import { ActivatedRoute, Router } from '@angular/router';
   imports: [CountryList],
   templateUrl: './by-region-page.html',
 })
+
 export class ByRegionPage {
 
   countryService = inject(CountryService);
@@ -33,12 +45,8 @@ export class ByRegionPage {
   activatedRoute = inject(ActivatedRoute);
   router = inject(Router);
 
-  queryParam = (this.activatedRoute.snapshot.queryParamMap.get('region') ?? '') as Region;
-
-  selectedRegion = linkedSignal<Region | null>(() => this.queryParam ?? 'Europe');
-
-
-
+  queryParam = (this.activatedRoute.snapshot.queryParamMap.get('region') ?? '');
+  selectedRegion = linkedSignal<Region>(() => validateQueryParam(this.queryParam));
 
   countryResource = rxResource({
     params: () => ({ region: this.selectedRegion() }),
