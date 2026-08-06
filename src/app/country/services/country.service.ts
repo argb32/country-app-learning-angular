@@ -16,7 +16,6 @@ export class CountryService {
 
   searchBy(searchBy: string, query: string): Observable<Country[]> {
     query = query.toLocaleLowerCase();
-    console.log("Buscando: ", query)
     return this
       .http.get<RESTCountryResponse>(
         `${API_URL}/${searchBy}?q=${query}`,
@@ -31,6 +30,26 @@ export class CountryService {
         catchError(error => {
           console.log('Error fetching', error);
           return throwError(() => new Error('No se pudo obtener paises'))
+        })
+      );
+  }
+
+
+  searchByCode(code: string) {
+    return this
+      .http.get<RESTCountryResponse>(
+        `${API_URL}/code?q=${code}`,
+        {
+          headers: {
+            Authorization: `Bearer ${TOKEN}`
+          }
+        })
+      .pipe(
+        map(response => mapRestCountryToCountryArray(response.data.objects)),
+        map(countries => countries.at(0)),
+        catchError(error => {
+          console.log('Error fetching', error);
+          return throwError(() => new Error(`No se pudo obtener paisescon el codigo ${code}`))
         })
       );
   }
